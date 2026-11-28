@@ -114,7 +114,9 @@ class StationRuntime:
                 loop.call_soon_threadsafe(fn, *args)
         return call
 
-    def wake(self) -> None:
+    def wake(self, poll_plug: bool = False) -> None:
+        if poll_plug:
+            self._last_poll = 0.0
         self._wake.set()
 
     # ---- printer input ----
@@ -251,6 +253,7 @@ class StationRuntime:
             return
         p.failures, p.next_attempt = 0, 0.0
         p.last_command = "on" if want else "off"
+        p.output = want  # so the confirming poll doesn't mistake our own change for an outside one
         self._event(f"Relay switched {'on' if want else 'off'}: {self.demand.reason}")
         await self._poll_plug()  # confirm the actual state
 
@@ -321,6 +324,7 @@ class StationRuntime:
                 "active": s.cooldown_until is not None and now < s.cooldown_until,
                 "until": s.cooldown_until, "remaining_s": max(0, round(s.cooldown_until - now)) if s.cooldown_until else None,
                 "minutes": s.cooldown_minutes, "materials": s.cooldown_materials,
+                "conservative": s.cooldown_conservative,
             },
             "filters": filters,
         }

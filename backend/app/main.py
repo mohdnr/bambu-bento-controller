@@ -451,7 +451,7 @@ def create_app(config: Config | None = None, clock: Clock | None = None) -> Fast
                 mgr.sim_plugs[sid].action(body.action)
         except ValueError as e:
             raise HTTPException(400, str(e)) from None
-        rt.wake()
+        rt.wake(poll_plug=body.target == "plug")
         await asyncio.sleep(0.05)  # let the station loop react before answering
         return rt.view()
 
