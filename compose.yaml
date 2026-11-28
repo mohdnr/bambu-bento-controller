@@ -1,0 +1,30 @@
+# Bambu Filtration Controller
+# Start: docker compose up -d   then open http://<this host>:8080
+services:
+  filtration:
+    # To use a published image instead of building locally, replace `build: .` with:
+    # image: ghcr.io/<owner>/bambu-filtration-controller:<version>
+    build: .
+    image: bambu-filtration-controller:local
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - filtration-data:/data
+    environment:
+      TZ: ${TZ:-UTC}
+      # Set to "1" to enable simulated devices and the simulation panel.
+      FILTRATION_DEMO_MODE: ${FILTRATION_DEMO_MODE:-0}
+      # Set to "1" when serving over HTTPS through a reverse proxy.
+      FILTRATION_COOKIE_SECURE: ${FILTRATION_COOKIE_SECURE:-0}
+      # Extra device address ranges beyond 10/8, 172.16/12 and 192.168/16, comma separated.
+      FILTRATION_ALLOWED_NETWORKS: ${FILTRATION_ALLOWED_NETWORKS:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  filtration-data:

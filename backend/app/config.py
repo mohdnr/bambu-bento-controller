@@ -23,6 +23,7 @@ class Config:
 
 
 def load_config() -> Config:
+    os.umask(0o077)  # database and key files readable by this user only
     data_dir = Path(os.environ.get("FILTRATION_DATA_DIR", "./data")).resolve()
     data_dir.mkdir(parents=True, exist_ok=True)
     static = os.environ.get("FILTRATION_STATIC_DIR")
