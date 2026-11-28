@@ -19,8 +19,7 @@ dev = [
 
 [tool.uv]
 # Release cooldown: never resolve anything published in the last 14 days.
-# Bump this date deliberately when updating the lock.
-exclude-newer = "2026-11-14T00:00:00Z"
+exclude-newer = "14 days"
 package = false
 
 [tool.pytest.ini_options]
