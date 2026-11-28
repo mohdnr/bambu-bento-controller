@@ -4,9 +4,13 @@
   "minimumReleaseAge": "14 days",
   "internalChecksFilter": "strict",
   "rangeStrategy": "pin",
-  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "lockFileMaintenance": { "enabled": true, "automerge": true, "schedule": ["before 6am on monday"] },
   "packageRules": [
     { "matchManagers": ["github-actions"], "groupName": "GitHub Actions" },
-    { "matchDatasources": ["docker"], "pinDigests": true }
+    { "matchDatasources": ["docker"], "pinDigests": true },
+    { "matchUpdateTypes": ["major"], "automerge": false, "labels": ["major-update"] }
   ]
 }
