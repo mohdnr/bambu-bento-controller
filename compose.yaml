@@ -3,9 +3,9 @@
 services:
   filtration:
     # To use a published image instead of building locally, replace `build: .` with:
-    # image: ghcr.io/<owner>/bambu-filtration-controller:<version>
+    # image: ghcr.io/mohdnr/bambu-bento-controller:<version>
     build: .
-    image: bambu-filtration-controller:local
+    image: bambu-bento-controller:local
     restart: unless-stopped
     ports:
       - "8080:8080"

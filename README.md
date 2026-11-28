@@ -43,8 +43,8 @@ You need Docker with Compose, the printer's IP address, serial number and LAN ac
 plug's IP address (plus its password if you set one).
 
 ```sh
-git clone https://github.com/<owner>/bambu-filtration-controller.git
-cd bambu-filtration-controller
+git clone https://github.com/mohdnr/bambu-bento-controller.git
+cd bambu-bento-controller
 docker compose up -d
 ```
 
@@ -60,7 +60,7 @@ Open `http://<host>:8080`:
 
 Give the printer and plug fixed IP addresses (DHCP reservations in your router) so they don't move.
 
-Once a release is published you can use `image: ghcr.io/<owner>/bambu-filtration-controller:<version>`
+Once a release is published you can use `image: ghcr.io/mohdnr/bambu-bento-controller:<version>`
 in `compose.yaml` instead of building locally. Images are built for amd64 and arm64.
 
 ### Setting up a new Shelly plug
