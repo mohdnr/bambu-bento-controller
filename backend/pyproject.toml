@@ -1,0 +1,29 @@
+[project]
+name = "bambu-filtration-controller"
+version = "0.1.0"
+description = "Local automation for a printer enclosure filter fan on a Shelly plug, driven by Bambu Lab printer state"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi==0.162.7",
+    "uvicorn==0.54.0",
+    "paho-mqtt==2.2.0",
+    "cryptography==50.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.28.1",
+]
+
+[tool.uv]
+# Release cooldown: never resolve anything published in the last 14 days.
+# Bump this date deliberately when updating the lock.
+exclude-newer = "2026-11-14T00:00:00Z"
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`:DeprecationWarning"]

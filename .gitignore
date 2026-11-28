@@ -1,0 +1,27 @@
+# Local planning notes
+context/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Runtime data (database, secret key)
+data/
+*.db
+*.db-wal
+*.db-shm
+secret.key
+
+# Local deploy settings
+.env
+deploy.local.sh
+
+.DS_Store
