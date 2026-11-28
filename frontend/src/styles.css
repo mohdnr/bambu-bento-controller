@@ -1,0 +1,95 @@
+/* Based on the project UI reference. Dark by default; .light switches palettes. */
+:root {
+  color-scheme: dark;
+  --bg: #101418; --panel: #191f25; --line: #303942; --text: #ecf2f5; --muted: #9daab5;
+  --green: #50d5a0; --on-green: #10251e; --input: #11171c; --warn: #e8af64; --error: #f08a7e;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #f4f6f8; --panel: #fff; --line: #d9e0e6; --text: #18252e; --muted: #596974;
+  --green: #087d55; --on-green: #fff; --input: #f1f4f6; --warn: #9a5b00; --error: #b3261e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1050px; margin: auto; padding: 32px 22px; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 21px; }
+h2 { font-size: 24px; letter-spacing: -0.5px; }
+h3 { font-size: 16px; }
+.muted, small { color: var(--muted); }
+small { font-size: 13px; }
+.eyebrow { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+.stat { background: var(--input); border-radius: 9px; padding: 14px; min-width: 0; }
+.number { font-size: 26px; font-weight: 650; letter-spacing: -1px; overflow-wrap: anywhere; }
+.green { color: var(--green); }
+.warning { color: var(--warn); }
+.error { color: var(--error); }
+button, select, input { font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); padding: 10px 13px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+button.active, button.primary { background: var(--green); color: var(--on-green); border-color: var(--green); font-weight: 650; }
+button.danger { border-color: var(--error); color: var(--error); }
+button.link { background: none; border: 0; padding: 4px 0; color: var(--green); text-decoration: underline; }
+button:hover:not(:disabled) { filter: brightness(1.12); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.bar { height: 7px; background: var(--line); border-radius: 8px; overflow: hidden; margin: 12px 0; }
+.bar i { display: block; height: 100%; background: var(--green); border-radius: 8px; transition: width 0.4s; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+.rule { border-top: 1px solid var(--line); margin: 19px 0; }
+.event { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.event:last-child { border: 0; }
+.dot { display: inline-block; background: var(--green); width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+.dot.off { background: var(--muted); }
+.dot.bad { background: var(--error); }
+.field { display: grid; gap: 5px; margin: 12px 0; }
+.field input, .field select { width: 100%; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+.check input { width: auto; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+td input { max-width: 110px; }
+td input.wide { max-width: 260px; width: 100%; }
+.notice { font-size: 13px; color: var(--muted); margin: 12px 0; }
+.alert { border: 1px solid var(--warn); color: var(--warn); border-radius: 9px; padding: 10px 13px; margin: 12px 0; font-size: 14px; }
+.alert.error { border-color: var(--error); color: var(--error); }
+.alert.ok { border-color: var(--green); color: var(--green); }
+.printer-art { width: 56px; height: 70px; flex: none; }
+.left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.left > div { min-width: 0; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; display: block; }
+.foot { font-size: 12px; color: var(--muted); text-align: center; margin-top: 24px; }
+.center { max-width: 420px; margin: 10vh auto; }
+.confirm { border: 1px solid var(--warn); border-radius: 10px; padding: 14px; margin-top: 14px; }
+.badge { font-size: 12px; border: 1px solid var(--line); border-radius: 20px; padding: 2px 9px; color: var(--muted); white-space: nowrap; }
+.list-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.inline { display: flex; gap: 8px; align-items: center; }
+.inline input { flex: 1; min-width: 0; }
+
+/* Tooltip: shown on hover and keyboard focus. */
+.tip { position: relative; display: inline-flex; align-items: center; }
+.tip > .tip-text {
+  visibility: hidden; opacity: 0; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: var(--text); color: var(--bg); font-size: 12px; line-height: 1.4; padding: 6px 9px; border-radius: 6px;
+  width: max-content; max-width: 260px; z-index: 10; pointer-events: none; transition: opacity 0.12s;
+  font-weight: 400; letter-spacing: 0;
+}
+.tip:hover > .tip-text, .tip:focus-within > .tip-text, .tip:focus > .tip-text { visibility: visible; opacity: 1; }
+.tip-icon { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--muted); color: var(--muted); font-size: 11px; margin-left: 6px; cursor: help; }
+
+@media (max-width: 650px) {
+  .grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats > .stat:nth-child(3):last-child { grid-column: span 2; }
+  header.top button { white-space: nowrap; }
+  .panel { padding: 16px; }
+  main { padding: 20px 12px; }
+  h1 { font-size: 18px; }
+  .number { font-size: 22px; }
+  .tip > .tip-text { left: auto; right: 0; transform: none; }
+}
