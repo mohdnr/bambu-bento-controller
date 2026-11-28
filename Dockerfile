@@ -8,20 +8,26 @@ RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-# ---- Runtime ----
+# ---- Python dependencies, installed from uv.lock (hashes verified by uv) ----
+FROM ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336 AS uv
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS deps
+COPY --from=uv /uv /bin/uv
+ENV UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PROJECT_ENVIRONMENT=/app/.venv
+WORKDIR /app
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+
+# ---- Runtime (no uv, no build tools) ----
 FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PATH=/app/.venv/bin:$PATH \
     FILTRATION_DATA_DIR=/data \
     FILTRATION_STATIC_DIR=/app/static
 WORKDIR /app
-# Exported from backend/uv.lock with hashes; --require-hashes rejects anything else.
-COPY backend/requirements.txt ./
-RUN pip install --require-hashes --no-deps -r requirements.txt \
- && useradd --system --uid 10001 --home-dir /nonexistent --shell /usr/sbin/nologin app \
+RUN useradd --system --uid 10001 --home-dir /nonexistent --shell /usr/sbin/nologin app \
  && mkdir /data && chown app:app /data
+COPY --from=deps /app/.venv /app/.venv
 COPY backend/app ./app
 COPY --from=ui /ui/dist ./static
 USER app
