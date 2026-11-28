@@ -25,3 +25,5 @@ secret.key
 deploy.local.sh
 
 .DS_Store
+.playwright-mcp/
+backend/.e2e-data/

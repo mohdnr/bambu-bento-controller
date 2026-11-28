@@ -171,6 +171,7 @@ class StationState:
     cooldown_until: float | None = None
     cooldown_minutes: int | None = None
     cooldown_materials: list[str] = field(default_factory=list)
+    cooldown_conservative: bool = False
     job_seq: int = 0
     job_active: bool = False
     job_reached_printing: bool = False
@@ -301,6 +302,7 @@ class StationLogic:
             minutes = max(minutes, self.settings.profiles.get("Unknown", 60))
         s.cooldown_minutes = minutes
         s.cooldown_materials = list(s.job_materials)
+        s.cooldown_conservative = conservative
         s.cooldown_until = now + minutes * 60
 
     # ---- user input ----------------------------------------------------------------

@@ -180,3 +180,14 @@ def test_filter_reset_and_threshold(client):
     assert client.post(f"/api/stations/{sid}/filters/{f['id']}/reset", headers=H).status_code == 200
     f2 = client.get("/api/state").json()["stations"][0]["filters"][0]
     assert f2["name"] == "HEPA" and f2["threshold_h"] == 300
+
+
+def test_reset_password_cli(tmp_path, monkeypatch, capsys):
+    with TestClient(create_app(cfg(tmp_path))) as c:
+        login(c)
+    monkeypatch.setenv("FILTRATION_DATA_DIR", str(tmp_path))
+    from app import reset_password
+    reset_password.main()
+    assert "removed" in capsys.readouterr().out
+    with TestClient(create_app(cfg(tmp_path))) as c:
+        assert c.get("/api/auth/status").json()["setup_required"] is True

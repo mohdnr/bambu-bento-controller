@@ -245,3 +245,17 @@ def test_power_draw_indication(db):
         await rt._step()
         assert rt.view()["plug"]["drawing_power"] is False
     run(go())
+
+
+def test_own_command_not_reported_as_outside_change(db):
+    async def go():
+        clock = FakeClock()
+        printer, plug = SimulatedPrinter(), FlakyPlug()
+        rt = make(db, clock, printer, plug)
+        await started(rt)
+        await rt._step()
+        printer.action("print")
+        await rt._step()
+        assert plug.output is True
+        assert not any("outside the controller" in e["message"] for e in db.events(20))
+    run(go())
