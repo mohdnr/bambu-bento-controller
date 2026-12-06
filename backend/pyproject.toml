@@ -5,7 +5,7 @@ description = "Local automation for a printer enclosure filter fan on a Shelly p
 license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi==0.162.7",
+    "fastapi==0.165.0",
     "uvicorn==0.54.0",
     "paho-mqtt==2.2.0",
     "cryptography==50.0.2",
