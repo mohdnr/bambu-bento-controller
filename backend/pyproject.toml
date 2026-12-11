@@ -3,7 +3,7 @@ name = "bambu-filtration-controller"
 version = "0.1.0"
 description = "Local automation for a printer enclosure filter fan on a Shelly plug, driven by Bambu Lab printer state"
 license = "MIT"
-requires-python = ">=3.14"
+requires-python = "==3.15.3"
 dependencies = [
     "fastapi==0.165.0",
     "uvicorn==0.54.0",
